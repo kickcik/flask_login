@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ title }}</title>
+  </head>
+  <body>
+    {% for user in users %}
+    <section style="margin-bottom: 14px">
+      <h2>{{user.name}}, {{user.age}}세</h2>
+      {% if user.age > 19%}
+      <p>성인</p>
+      {% else %}
+      <p>미자</p>
+      {% endif %}
+      <h3>스킬</h3>
+      <ul>
+        {% for skill in user.skills%}
+        <li>{{ skill }}</li>
+        {% endfor%}
+      </ul>
+    </section>
+    {% endfor %}
+  </body>
+</html>
